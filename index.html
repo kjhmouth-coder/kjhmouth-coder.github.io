@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>다찬 경영컨설팅 홈페이지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--blue:light-dark(#0052ff,#3773f5);--blue2:light-dark(#e8efff,#14213d);--bg:light-dark(#ffffff,#0a0b0d);--alt:light-dark(#f5f7fa,#131418);--panel:light-dark(#ffffff,#1a1c21);--ink:light-dark(#0a0b0d,#f4f6f8);--soft:light-dark(#5b616e,#9aa1ad);--line:light-dark(#e3e6ea,#2a2d34);--good:light-dark(#05b169,#2bd08a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit}
+p{margin:0}h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.02em}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:600}
+.lead{color:var(--soft);font-size:17px;margin-top:14px;max-width:36em}
+.draft{background:var(--blue2);color:var(--blue);font-size:13px;text-align:center;padding:7px 16px;font-weight:500}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;padding:14px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none;letter-spacing:-.01em}
+.logo i{width:32px;height:32px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:#fff;font-style:normal;font-size:16px;font-weight:700}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;flex:1;font-weight:500;font-size:15px;flex-wrap:wrap}
+nav ul a{text-decoration:none}nav ul a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:0}
+.btn.p{background:var(--blue);color:#fff}.btn.p:hover{filter:brightness(1.08)}
+.btn.s{background:var(--alt);color:var(--ink)}
+.btn.sm{min-height:44px;padding:0 20px;font-size:15px}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(36px,5vw,56px);font-weight:700;line-height:1.08}
+.hero .lead{font-size:18px;margin-top:20px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.stage{background:var(--blue);border-radius:32px;padding:clamp(20px,4vw,44px);position:relative;overflow:hidden}
+.stage::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:#ffffff14;right:-20%;top:-25%}
+.app{position:relative;background:var(--panel);border-radius:22px;padding:22px;box-shadow:0 24px 48px #0019661f}
+.app .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.app .top small{color:var(--soft);font-size:13px}
+.score{font-size:40px;font-weight:700;letter-spacing:-.03em;margin-top:6px}
+.score span{font-size:15px;color:var(--good);font-weight:600;margin-left:8px;letter-spacing:0}
+.chart{width:100%;height:110px;display:block;margin:14px 0 8px}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.chk b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:13px}
+.chk .ok b{background:#05b1691f;color:var(--good)}.chk .wip b{background:var(--blue2);color:var(--blue)}
+.chk em{margin-left:auto;font-style:normal;color:var(--soft);font-size:13px}
+.eg{color:#dbe6ff;font-size:13px;margin-top:12px;position:relative}
+.figs .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:28px}
+.fig b{display:block;font-size:clamp(30px,3.8vw,44px);font-weight:700;letter-spacing:-.03em;color:var(--blue)}
+.fig span{color:var(--soft);font-size:15px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:36px}
+.svc article{background:var(--alt);border-radius:24px;padding:28px 26px}
+.svc .ic{width:52px;height:52px;border-radius:50%;background:var(--blue);display:grid;place-items:center;margin-bottom:22px}
+.svc h3{font-size:20px;font-weight:600}
+.svc p{color:var(--soft);margin-top:10px}
+.note{margin-top:20px;font-size:14px;color:var(--soft)}
+.ceo{background:var(--alt)}
+.ceo .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.card{background:var(--panel);border-radius:24px;padding:30px}
+.av{width:64px;height:64px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700}
+.card .name{font-size:28px;font-weight:700;margin-top:18px;letter-spacing:-.02em}
+.card .role{color:var(--blue);font-weight:600;margin-top:4px}
+.card .bio{color:var(--soft);margin-top:16px}
+.cred{list-style:none;margin:18px 0 0;padding:0}
+.cred li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.cred li span:first-child{font-weight:600}.cred li span:last-child{color:var(--soft)}
+.tl{margin-top:36px}
+.row{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+.row .yr{color:var(--soft);font-weight:500;font-variant-numeric:tabular-nums}
+.row h3{font-size:19px;font-weight:600}.row p{color:var(--soft);margin-top:4px}
+.tag{border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;background:var(--alt);color:var(--soft);white-space:nowrap}
+.tag.now{background:var(--blue2);color:var(--blue)}
+.bar{grid-column:2/4;height:6px;border-radius:3px;background:var(--alt);position:relative;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;background:var(--blue);border-radius:3px}
+.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:36px}
+.post{border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:10px;min-height:170px}
+.post small{color:var(--blue);font-weight:600;font-size:13px}
+.post h3{font-size:19px;font-weight:600}
+.post p{color:var(--soft);margin-top:auto;font-size:14px}
+.contact{padding-top:0}
+.cbox{background:#0a0b0d;color:#fff;border-radius:32px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.cbox h2{color:#fff}.cbox .lead{color:#a8aeb8}
+.ch{list-style:none;margin:0;padding:0}
+.ch li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #2a2d34;flex-wrap:wrap}
+.ch li span:last-child{color:#8fb0ff}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:24px max(5vw,16px);color:var(--soft);font-size:14px}
+@media(max-width:860px){.hero .wrap,.ceo .wrap,.cbox{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.figs .wrap{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) auto}.row .yr{grid-column:1/3}.bar{grid-column:1/3}nav ul{order:3;width:100%;gap:16px;font-size:14px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i>D</i>다찬 경영컨설팅</a>
+  <ul><li><a href="#services">서비스</a></li><li><a href="#ceo">대표</a></li><li><a href="#career">경력</a></li></ul>
+  <a class="btn p sm" href="#contact">자문 문의</a>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1>성장하는 회사의 숫자, 상장 준비 수준으로</h1>
+    <p class="lead">금융회사 외부감사와 AI 기업 CFO 실무를 바탕으로 결산 체계, 내부통제, 상장 준비 재무 과제를 경영진과 함께 설계합니다.</p>
+    <div class="cta"><a class="btn p" href="#contact">자문 문의하기</a><a class="btn s" href="#services">서비스 보기</a></div>
+  </div>
+  <div class="stage">
+    <div class="app">
+      <div class="top"><div><small>재무 체계 진단</small><div class="score">78점<span>+12 지난 분기 대비</span></div></div><a class="btn p sm" href="#services" tabindex="-1" aria-hidden="true">리포트</a></div>
+      <svg class="chart" id="chart" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <ul class="chk">
+        <li class="ok"><b>✓</b>월 결산 일정과 담당자 확정<em>완료</em></li>
+        <li class="ok"><b>✓</b>원가 산정 기준 문서화<em>완료</em></li>
+        <li class="wip"><b>3</b>내부통제 핵심 통제 테스트<em>진행 중</em></li>
+      </ul>
+    </div>
+    <p class="eg">화면 속 점수와 항목은 예시입니다.</p>
+  </div>
+</div></header>
+
+<section class="figs" style="padding-inline:max(5vw,16px)"><div class="wrap">
+  <div class="fig"><b>13년</b><span>삼정회계법인 금융업 감사·자문</span></div>
+  <div class="fig"><b>3개 연도</b><span>대형 시중은행 외부감사 인차지</span></div>
+  <div class="fig"><b>현직 CFO</b><span>AI 기업 재무 총괄</span></div>
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
+  <h2>회사가 다음 단계로 가는 데 필요한 재무 자문</h2>
+  <p class="lead">진단에서 끝나지 않고, 매달 돌아가는 체계가 될 때까지 함께합니다.</p>
+  <div class="svc" id="svc"></div>
+  <p class="note">다찬 경영컨설팅은 경영·재무 자문을 제공하며, 회계감사와 세무대리 업무는 수행하지 않습니다.</p>
+</div></section>
+
+<section class="ceo band" id="ceo"><div class="wrap">
+  <div class="card">
+    <div class="av">김</div>
+    <p class="name">김주호</p>
+    <p class="role">대표 · 공인회계사</p>
+    <p class="bio">삼정회계법인에서 13년 동안 은행과 금융회사의 외부감사와 자문을 맡았고, 지금은 AI 기업의 CFO로 재무와 원가 관리를 총괄합니다. 감사인의 눈으로 보던 숫자를 경영자의 자리에서 직접 만들어 본 경험을 성장 단계 회사가 바로 쓸 수 있는 체계로 옮깁니다.</p>
+  </div>
+  <div>
+    <h2>자격과 학력</h2>
+    <ul class="cred" id="cred"></ul>
+  </div>
+</div></section>
+
+<section class="band" id="career"><div class="wrap">
+  <h2>걸어온 길</h2>
+  <div class="tl" id="tl"></div>
+</div></section>
+
+<section class="contact band" id="contact"><div class="wrap">
+  <div class="cbox">
+    <div>
+      <h2>회사의 다음 단계를 이야기해 주세요</h2>
+      <p class="lead">첫 상담에서 현재 재무 체계와 목표를 듣고, 무엇부터 정리하면 좋을지 함께 정합니다.</p>
+    </div>
+    <ul class="ch">
+      <li><span>이메일</span><span>준비 중</span></li>
+      <li><span>소재지</span><span>서울</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2027 다찬 경영컨설팅 · 대표 김주호</span><span>dachanconsulting.com</span></div></footer>
+
+<script>
+{
+const ic=['<path d="M6 22h4v-7H6zM12 22h4V10h-4zM18 22h4V5h-4z" fill="#fff"/>','<circle cx="14" cy="14" r="8" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M14 6a8 8 0 0 1 8 8h-8z" fill="#fff"/>','<path d="M5 11 14 5l9 6zM7 13h3v8H7zM12.5 13h3v8h-3zM18 13h3v8h-3zM5 22h18v2H5z" fill="#fff"/>','<path d="M5 9h8v15H5zM15 4h8v20h-8z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>'];
+const svc=[['상장 준비 재무 진단','상장 심사 관점에서 회계 정책, 결산 체계, 내부통제 수준을 점검하고 보완 과제를 우선순위로 정리합니다.'],['재무 관리 체계 구축','월 결산, 원가 산정, 예산과 자금 계획까지 경영진이 매달 보는 숫자의 틀을 함께 만듭니다.'],['금융업 회계·내부통제 자문','은행과 금융회사 감사 경험을 바탕으로 금융상품 회계와 내부통제 설계를 자문합니다.'],['조합·비영리 단체 재무 운영','정비사업 조합과 체육단체 감사 경험으로 회계 운영과 보고 체계를 정리합니다.']];
+document.getElementById('svc').innerHTML=svc.map((s,i)=>`<article><div class="ic"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">${ic[i]}</svg></div><h3>${s[0]}</h3><p>${s[1]}</p></article>`).join('');
+const cred=[['공인회계사','2012년 합격'],['CFA Program Level II','합격'],['공인중개사','2025년'],['연세대학교 경영전문대학원','Corporate MBA'],['서강대학교','화학·경영학·경제학 학사'],['금융투자협회','기술특례 상장 과정 수료']];
+document.getElementById('cred').innerHTML=cred.map(c=>`<li><span>${c[0]}</span><span>${c[1]}</span></li>`).join('');
+const y0=2013,y1=2028,p=y=>(y-y0)/(y1-y0)*100;
+const tl=[['2027 –','다찬 경영컨설팅 대표','경영·재무 자문',2027,2028,1],['2026 – 현재','AI 기업 CFO·이사','재무와 원가 관리 총괄',2026,2028,1],['2021 – 현재','체육단체·주택조합 감사','회계감사와 조합 운영 감시',2021,2028,0],['2013 – 2026','삼정회계법인 Banking & Finance','Senior Manager, 이사 · 대형 시중은행 외부감사 인차지 3개 회계연도',2013,2026,0]];
+document.getElementById('tl').innerHTML=tl.map(r=>`<div class="row"><div class="yr">${r[0]}</div><div><h3>${r[1]}</h3><p>${r[2]}</p></div><span class="tag${r[5]?' now':''}">${r[5]?'현재':'경력'}</span><div class="bar"><i style="left:${p(r[3]).toFixed(1)}%;width:${(p(r[4])-p(r[3])).toFixed(1)}%"></i></div></div>`).join('');
+const pts=[62,60,64,63,66,65,69,68,72,71,75,78],c=document.getElementById('chart');
+const xy=pts.map((v,i)=>[(i/(pts.length-1)*400).toFixed(1),(110-(v-55)/25*100).toFixed(1)]);
+const line=xy.map((q,i)=>(i?'L':'M')+q.join(' ')).join(' ');
+c.innerHTML=`<defs><linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0052ff" stop-opacity=".22"/><stop offset="1" stop-color="#0052ff" stop-opacity="0"/></linearGradient></defs><path d="${line} L400 110 L0 110Z" fill="url(#fa)"/><path d="${line}" fill="none" stroke="var(--blue)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`;
+}
+</script>
+</body>
+</html>

@@ -197,6 +197,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   .svc .ic{display:none}
   .grp li{flex-direction:column;gap:4px}
 }
+.insights{background:var(--alt)}
+.posts{list-style:none;margin:48px 0 0;padding:0;display:grid;gap:16px}
+.posts a{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:baseline;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:24px 28px;color:inherit;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.posts a:hover{transform:translateY(-3px);box-shadow:0 24px 48px -28px #0a1a4033}
+.posts time{font-size:14px;font-weight:600;color:var(--blue)}
+.posts h3{font-size:19px;font-weight:700;margin:0}
+.posts p{color:var(--soft);font-size:15px;margin-top:6px}
+.posts .empty{background:#fff;border:1px dashed var(--line);border-radius:var(--r-md);padding:28px;color:var(--soft);text-align:center}
+@media (max-width:640px){.posts a{grid-template-columns:1fr;gap:6px;padding:20px}}
 </style>
 </head>
 <body>
@@ -211,6 +220,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <li><a href="#approach">일하는 방식</a></li>
     <li><a href="#profile">소개</a></li>
     <li><a href="#career">경력</a></li>
+    <li><a href="#insights">인사이트</a></li>
   </ul>
   <a class="btn p" href="#contact">문의</a>
 </div></nav>
@@ -350,6 +360,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <li class="rv"><div class="yr">2021 – 현재</div><div class="bd"><h3>감사</h3><p class="org">서울 자치구 체육회 · 리모델링주택조합</p><p>체육회 회계감사와 조합 운영 감시를 맡고 있습니다.</p></div></li>
     <li class="rv"><div class="yr">2013 – 2026</div><div class="bd"><h3>삼정회계법인 (KPMG)</h3><p class="org">제조(IM) · 정보통신(ICE) · Banking &amp; Finance 본부</p><p>처음에는 제조(IM)와 정보통신(ICE) 본부에서 감사를 했고, 이후 Banking &amp; Finance 본부에서 은행과 금융회사의 외부감사와 자문을 맡았습니다. 대형 시중은행 외부감사는 3개 회계연도 동안 인차지로 했습니다.</p></div></li>
   </ol>
+</div></section>
+
+<section class="sec insights" id="insights"><div class="wrap">
+  <div class="rv">
+    <span class="eyebrow">Insights</span>
+    <h2 class="h2">인사이트</h2>
+    <p class="lead">재무와 원가, 내부통제를 실무에서 다루면서 생각한 것들을 일주일에 한 편씩 정리합니다.</p>
+  </div>
+  <ul class="posts rv" id="posts">
+    <li class="empty">곧 첫 글이 올라옵니다.</li>
+  </ul>
 </div></section>
 
 <section class="sec contact" id="contact"><div class="wrap">

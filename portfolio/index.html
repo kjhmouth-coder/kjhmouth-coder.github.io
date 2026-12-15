@@ -1,0 +1,921 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>김주호 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: 커리어를 한 권의 연차보고서처럼 — 표지(요약 경력표) · 주요 지표 · 연혁 원장 · 주석 달린 대표 업무 · 역량 명세 · 감사인의 의견 */
+:root{
+  --paper:#F2F4F1; --sheet:#FBFCFA; --ink:#141A1F; --muted:#56615B; --rule:#CDD4CF;
+  --ledger:#1D5A48; --ledger-soft:#DCE9E3; --mark:#F0DC5A; --mark-ink:#141A1F; --wip:#8A5A12; --wip-soft:#F6E7C8;
+  --display:"Bricolage Grotesque","IBM Plex Sans KR",system-ui,sans-serif;
+  --body:"IBM Plex Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --gut-l:max(16px, env(safe-area-inset-left, 0px)); --gut-r:max(16px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0E1412; --sheet:#141C19; --ink:#E6ECE8; --muted:#9AA8A1; --rule:#2A3631;
+  --ledger:#74C7A6; --ledger-soft:#1C2E27; --mark:#D9C445; --mark-ink:#0E1412; --wip:#E8B961; --wip-soft:#33291A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0E1412; --sheet:#141C19; --ink:#E6ECE8; --muted:#9AA8A1; --rule:#2A3631;
+  --ledger:#74C7A6; --ledger-soft:#1C2E27; --mark:#D9C445; --mark-ink:#0E1412; --wip:#E8B961; --wip-soft:#33291A; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ledger);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1160px;margin:0 auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--muted)}
+.eyebrow .en{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-left:6px;opacity:.75}
+mark{background:linear-gradient(transparent 58%,var(--mark) 58%);color:inherit;padding:0 .1em}
+
+.progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--ledger);z-index:30}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.brand{font-family:var(--display);font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
+.brand span{color:var(--ledger)}
+nav.main{margin-left:auto;display:flex;gap:2px}
+nav.main a{font-size:14px;font-weight:500;text-decoration:none;padding:6px 10px;border-radius:6px;color:var(--muted);white-space:nowrap}
+nav.main a:hover,nav.main a.on{color:var(--ink);background:var(--ledger-soft)}
+.iconbtn{border:1px solid var(--rule);background:var(--sheet);color:var(--ink);width:36px;height:36px;border-radius:8px;display:grid;place-items:center;cursor:pointer;flex:none}
+.menu-btn{display:none}
+@media (max-width:1060px){
+  nav.main{position:fixed;top:calc(60px + env(safe-area-inset-top,0px));left:0;right:0;flex-direction:column;background:var(--sheet);border-bottom:1px solid var(--rule);padding:8px var(--gut-r) 12px var(--gut-l)}
+  nav.main:not(.open){display:none}
+  nav.main a{padding:10px 8px;font-size:15px}
+  .menu-btn{display:grid;margin-left:auto}
+}
+
+.draft{background:var(--mark);color:var(--mark-ink);font-size:13px;padding-block:7px}
+.draft .wrap{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;text-align:center}
+
+/* 표지 */
+.cover{padding-block:52px 44px;border-bottom:1px solid var(--rule)}
+.cover-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);padding-block:8px;margin-bottom:40px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.cover-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:end}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(56px,9.5vw,120px);line-height:.9;letter-spacing:-.045em;margin:0 0 22px}
+h1 .ko{display:block;font-family:var(--body);font-size:.25em;font-weight:600;letter-spacing:0;margin-top:16px;color:var(--muted)}
+.role-line{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;padding:0;list-style:none}
+.role-line li{font-size:13px;font-weight:600;padding:4px 10px;border-radius:4px;background:var(--ledger-soft);color:var(--ledger)}
+.lede{font-size:clamp(17px,2vw,20px);max-width:32em;margin:0 0 28px;text-wrap:pretty}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:11px 16px;border-radius:8px;text-decoration:none;border:1px solid var(--ink);cursor:pointer;font-family:var(--body)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+
+.statement{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:22px 22px 16px;box-shadow:0 18px 40px -30px color-mix(in srgb,var(--ink) 60%,transparent)}
+.statement h2{font-size:18px;margin:0;font-weight:700}
+.statement .sub{font-size:12px;color:var(--muted);margin-bottom:14px}
+.st-row{display:flex;align-items:baseline;gap:8px;font-size:14px;padding-block:7px;border-top:1px dashed var(--rule)}
+.st-row .lbl{white-space:nowrap}
+.st-row .dots{flex:1;border-bottom:1px dotted var(--muted);transform:translateY(-4px);opacity:.5;min-width:12px}
+.st-row .val{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:500;text-align:right;white-space:nowrap}
+.st-row.total{border-top:2px solid var(--ink);font-weight:700;margin-top:4px}
+.st-row.total .val{border-bottom:3px double var(--ink);font-family:var(--body);font-weight:700}
+
+/* 공통 섹션 */
+section.blk{padding-block:76px;border-bottom:1px solid var(--rule)}
+.sec-head{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;margin-bottom:36px;align-items:baseline}
+.sec-head h2{font-family:var(--body);font-weight:700;font-size:clamp(28px,4vw,42px);letter-spacing:-.03em;line-height:1.2;margin:0;text-wrap:balance}
+.sec-head p{grid-column:2;margin:6px 0 0;color:var(--muted);max-width:40em}
+@media (max-width:860px){.cover-grid{grid-template-columns:1fr;gap:36px}.sec-head{grid-template-columns:1fr;gap:6px}.sec-head p{grid-column:1}}
+
+/* 주요 지표 */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.fig{padding:22px 18px 22px 0;border-right:1px solid var(--rule)}
+.fig+.fig{padding-left:18px}
+.fig:last-child{border-right:0}
+.fig .num{font-family:var(--display);font-weight:800;font-size:clamp(44px,5.5vw,68px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.fig .num small{font-family:var(--body);font-size:.34em;font-weight:600;margin-left:4px;letter-spacing:0}
+.fig .what{font-weight:600;margin-top:12px}
+.fig .note{font-size:14px;color:var(--muted);line-height:1.6}
+.fig .split{display:flex;gap:2px;height:6px;margin:10px 0 8px;max-width:220px}
+.fig .split i{display:block;border-radius:2px;background:var(--ink)}
+.fig .split i:nth-child(2){opacity:.55}.fig .split i:nth-child(3){background:var(--ledger)}
+.figs-foot{font-size:13px;color:var(--muted);margin-top:14px}
+@media (max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig:nth-child(2){border-right:0}.fig:nth-child(3){padding-left:0}.fig:nth-child(n+3){border-top:1px solid var(--rule)}}
+
+/* 소개 */
+.letter{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px}
+.letter .body{max-width:40em;font-size:18px}
+.letter .body h2{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.03em;line-height:1.3;margin:0 0 24px;text-wrap:balance}
+.letter .body p{margin:0 0 1.1em}
+.sign{font-weight:700;font-size:20px;margin-top:8px}
+.sign small{font-family:var(--mono);font-weight:400;font-size:13px;color:var(--muted);margin-left:8px}
+.portrait-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.portrait{margin:0;max-width:200px}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:560/722;object-fit:cover;border-radius:4px;border:1px solid var(--rule);background:var(--sheet)}
+.portrait figcaption{font-size:12px;color:var(--muted);margin-top:8px;font-family:var(--mono)}
+.st-head{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.st-head img{width:64px;height:82px;object-fit:cover;border-radius:3px;border:1px solid var(--rule);flex:none}
+.st-head .sub{margin-bottom:0}
+@media (max-width:860px){.letter{grid-template-columns:1fr}.portrait{max-width:160px}}
+
+/* 연혁 원장 */
+.ledger-bar{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.ord{font:500 13px var(--mono);padding:7px 12px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+.filters button{font:500 14px var(--body);padding:7px 14px;border-radius:999px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.filters .count{font-family:var(--mono);font-size:11px;opacity:.7;margin-left:5px}
+.ledger{border-top:2px solid var(--ink)}
+.entry{display:grid;grid-template-columns:150px 104px minmax(0,1fr) 24px;gap:16px;padding:16px 0;border-bottom:1px solid var(--rule);cursor:pointer;align-items:start}
+.entry:hover{background:color-mix(in srgb,var(--ledger-soft) 55%,transparent)}
+.entry .per{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:3px;font-variant-numeric:tabular-nums}
+.tag{font-size:12px;font-weight:600;padding:3px 8px;border-radius:4px;background:var(--ledger-soft);color:var(--ledger);justify-self:start;margin-top:2px;white-space:nowrap}
+.entry h3{margin:0;font-size:17px;font-weight:600;line-height:1.5}
+.entry .org{color:var(--muted);font-size:14px}
+.entry .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+.entry .more>div{overflow:hidden}
+.entry.open .more{grid-template-rows:1fr}
+.entry ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.entry .tog{font-family:var(--mono);color:var(--muted);text-align:right;transition:transform .2s}
+.entry.open .tog{transform:rotate(45deg)}
+.entry.static{cursor:default}
+.entry.static .tog{visibility:hidden}
+@media (max-width:700px){.entry{grid-template-columns:minmax(0,1fr) 24px;gap:6px 12px}.entry .per{grid-column:1}.entry .tag{grid-column:1;grid-row:2}.entry .main{grid-column:1}.entry .tog{grid-column:2;grid-row:1}}
+
+/* 대표 업무 */
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.note-card{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.note-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.note-card .nno{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.status{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.status.done{background:var(--ledger-soft);color:var(--ledger)}
+.status.wip{background:var(--wip-soft);color:var(--wip)}
+.note-card h3{font-size:20px;letter-spacing:-.02em;line-height:1.35;margin:0}
+.note-card .where{font-size:13px;color:var(--muted);margin-top:-6px}
+.note-card p{margin:0;font-size:15px}
+.kpi{display:flex;gap:16px;flex-wrap:wrap;border-top:1px dashed var(--rule);padding-top:12px;margin-top:auto}
+.kpi div{font-size:12px;color:var(--muted);line-height:1.4}
+.kpi b{display:block;font-family:var(--mono);font-size:17px;color:var(--ink);font-weight:500}
+details.foot{font-size:14px}
+details.foot summary{cursor:pointer;color:var(--ledger);font-weight:600;list-style:none}
+details.foot summary::-webkit-details-marker{display:none}
+details.foot summary::before{content:"+ ";font-family:var(--mono)}
+details.foot[open] summary::before{content:"− "}
+details.foot dl{margin:8px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px}
+details.foot dt{color:var(--muted);white-space:nowrap}
+details.foot dd{margin:0}
+@media (max-width:980px){.notes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.notes{grid-template-columns:1fr}}
+
+/* 역량 명세 */
+.spec{border-top:2px solid var(--ink)}
+.spec-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;padding-block:14px;border-bottom:1px solid var(--rule)}
+.spec-row dt{font-weight:700}
+.spec-row dd{margin:0;color:var(--muted);font-size:15px}
+.spec-row dd b{color:var(--ink);font-weight:600}
+@media (max-width:640px){.spec-row{grid-template-columns:1fr;gap:2px}}
+
+/* 강의 */
+.pubs{border-top:2px solid var(--ink)}
+.pub{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding-block:14px;border-bottom:1px solid var(--rule);align-items:baseline}
+.pub h3{margin:0;font-size:16px;font-weight:600}
+.pub .k{font-size:14px;color:var(--muted)}
+@media (max-width:600px){.pub{grid-template-columns:1fr;gap:2px}}
+
+/* 숫자 밖에서 */
+.hobbies{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:2px solid var(--ink)}
+.hob{padding:20px 20px 20px 0;border-bottom:1px solid var(--rule)}
+.hob h3{margin:0 0 6px;font-size:17px}
+.hob p{margin:0;font-size:15px;color:var(--muted)}
+.hob .badge{display:inline-block;font-size:12px;font-weight:600;color:var(--ledger);margin-bottom:6px}
+
+/* 연락 */
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}
+.big{font-weight:700;font-size:clamp(28px,4vw,44px);line-height:1.3;letter-spacing:-.03em;margin:12px 0 0;text-wrap:balance}
+.mailbox{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:20px}
+.mailbox .addr{font-family:var(--mono);font-size:18px;overflow-wrap:anywhere;margin:6px 0 12px;user-select:all}
+.copied{display:block;min-height:18px;font-size:13px;color:var(--ledger);margin-top:6px}
+.mb-rule{border:0;border-top:1px solid var(--rule);margin:14px 0 16px}
+.dock{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s,transform .2s}
+.dock.show{opacity:1;transform:none;pointer-events:auto}
+.dock a,.dock button{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.12);cursor:pointer;text-decoration:none}
+.dock .call{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ledger-tools{display:flex;gap:6px}
+@media print{.dock,.site-head,#progress{display:none!important}}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.topics span{font-size:13px;padding:5px 11px;border:1px solid var(--rule);border-radius:999px}
+@media (max-width:860px){.contact{grid-template-columns:1fr}}
+
+footer{padding-block:48px 64px}
+.audit{border:1px solid var(--ink);padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;max-width:760px}
+.stamp{width:96px;height:96px;border:3px double var(--ledger);color:var(--ledger);border-radius:50%;display:grid;place-items:center;text-align:center;font:700 13px/1.25 var(--body);transform:rotate(-10deg)}
+.audit p{margin:0;font-size:14px;color:var(--muted)}
+.audit b{color:var(--ink)}
+.fine{font-size:12px;color:var(--muted);margin-top:24px}
+
+/* 목차와 장 */
+.toc{border-top:2px solid var(--ink);counter-reset:none}
+.toc a{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding-block:18px;border-bottom:1px solid var(--rule);text-decoration:none}
+.toc a:hover .tt{color:var(--ledger)}
+.toc .no{font-family:var(--display);font-weight:800;font-size:28px;color:var(--ledger);font-variant-numeric:tabular-nums}
+.toc .tt{font-size:clamp(20px,2.6vw,26px);font-weight:700;letter-spacing:-.02em;line-height:1.3}
+.toc .ds{display:block;font-size:14px;color:var(--muted);font-weight:400;letter-spacing:0;margin-top:2px}
+.toc .ar{font-family:var(--mono);color:var(--muted)}
+.chap-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;align-items:end;border-bottom:1px solid var(--rule);padding-bottom:18px;margin-bottom:32px;position:relative}
+.chap-head::after{content:"";position:absolute;left:0;bottom:-2px;width:64px;height:3px;background:var(--ledger)}
+.chap-head .cn{font-family:var(--display);font-weight:800;font-size:clamp(48px,7vw,80px);line-height:.85;color:var(--ledger);grid-row:span 2;font-variant-numeric:tabular-nums}
+.chap-head h2{margin:0;font-size:clamp(28px,4vw,42px);letter-spacing:-.03em;line-height:1.2;text-wrap:balance}
+.chap-head p{margin:0;color:var(--muted)}
+.org-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 4px}
+.org-head h3{margin:0;font-size:clamp(21px,2.6vw,26px);letter-spacing:-.02em}
+.org-head .per{font-family:var(--mono);font-size:14px;color:var(--muted)}
+.org-sub{color:var(--ledger);font-weight:600;margin:0 0 24px}
+.sub-h{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--ledger);margin:36px 0 12px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.cols>div{min-width:0}
+.cols>div+div{border-left:1px solid var(--rule);padding-left:40px}
+.blist{margin:0;padding-left:18px}
+.blist li{margin-bottom:6px}
+.blist li::marker{color:var(--ledger)}
+@media (max-width:760px){.cols{grid-template-columns:1fr}.cols>div+div{border-left:0;padding-left:0;margin-top:20px}}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.edu-card{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:20px}
+.edu-card h3{margin:0;font-size:19px}
+.edu-card .per{font-family:var(--mono);font-size:13px;color:var(--ledger);margin:2px 0 10px}
+.edu-card p{margin:0 0 8px}
+.edu-card ul{margin:0;padding-left:18px;font-size:15px;color:var(--muted)}
+@media (max-width:700px){.edu{grid-template-columns:1fr}}
+.qual{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+.qual>div{min-width:0}
+.qual h4{margin:0 0 8px;font-size:15px;border-bottom:1px solid var(--ink);padding-bottom:6px}
+.qual ul{margin:0 0 20px;padding:0;list-style:none}
+.qual li{padding-block:6px;border-bottom:1px dashed var(--rule);font-size:15px}
+.qual li small{display:block;color:var(--muted);font-size:13px}
+@media (max-width:860px){.qual{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.qual{grid-template-columns:1fr}}
+.tbl-wrap{overflow-x:auto;border-top:2px solid var(--ink)}
+table.tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
+.tbl th{text-align:left;font-size:13px;color:var(--muted);font-weight:600;padding:10px 12px 10px 0;border-bottom:1px solid var(--ink)}
+.tbl td{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl td:first-child{font-family:var(--mono);font-size:13px;white-space:nowrap;color:var(--muted)}
+.tbl td:nth-child(3){white-space:nowrap}
+.tbl-note{font-size:13px;color:var(--muted);margin-top:10px}
+.status.plan{background:var(--ledger-soft);color:var(--muted)}
+.gov{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.gov .edu-card .per{color:var(--muted)}
+.gov.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tbl-role{min-width:560px}
+.tbl-role td:first-child{font-family:var(--body);font-weight:600;color:var(--ink);font-size:14px;width:150px}
+@media (max-width:900px){.gov.three{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.gov,.gov.three{grid-template-columns:1fr}}
+
+.top .wrap{position:relative}
+.dl-menu{position:absolute;top:56px;right:var(--gut-r);z-index:25;display:flex;flex-direction:column;min-width:250px;padding:6px;background:var(--sheet);border:1px solid var(--rule);border-radius:8px;box-shadow:0 12px 30px -12px rgba(0,0,0,.25)}
+.dl-menu button{text-align:left;font:600 14px var(--body);padding:10px 12px;min-height:44px;border:0;background:none;color:var(--ink);border-radius:6px;cursor:pointer}
+.dl-menu button:hover{background:var(--ledger-soft)}
+.dl-menu small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.dl-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.dl-row .btn{font-size:13px;padding:8px 14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.rv{transition:opacity .6s ease,transform .6s ease}
+.rv.pre{opacity:0;transform:translateY(14px)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv.pre{opacity:1;transform:none}}
+</style>
+
+<div class="progress" id="progress"></div>
+
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#cover">JOOHO KIM<span>.</span></a>
+    <nav class="main" id="nav" aria-label="섹션 이동">
+      <a href="#about">소개</a>
+      <a href="#ledger">연혁</a>
+      <a href="#ch1">학력·자격</a>
+      <a href="#ch2">삼정회계법인</a>
+      <a href="#ch3">CFO</a>
+      <a href="#ch4">대외활동</a>
+      <a href="#teach">강의</a>
+      <a href="#contact">연락</a>
+    </nav>
+    <button class="iconbtn menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5h14M2 9h14M2 13h14"/></svg>
+    </button>
+    <button class="iconbtn" id="dlBtn" data-dl hidden type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dlMenu" aria-label="HTML 파일로 내려받기" title="HTML 파일로 내려받기">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v9M5 7.5 9 11.5l4-4M3 15h12"/></svg>
+    </button>
+    <div class="dl-menu" id="dlMenu" data-dl-x hidden>
+      <button type="button" data-dl-go="full">전체 버전<small>사진·연락처 포함</small></button>
+      <button type="button" data-dl-go="safe">개인정보 제외 버전<small>사진·전화번호·이메일 빼고 저장</small></button>
+    </div>
+    <button class="iconbtn" id="themeBtn" aria-label="밝은 화면과 어두운 화면 전환">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="4"/><path d="M9 1v2M9 15v2M1 9h2M15 9h2M3.3 3.3l1.4 1.4M13.3 13.3l1.4 1.4M3.3 14.7l1.4-1.4M13.3 4.7l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="cover" id="cover">
+  <div class="wrap">
+    <div class="cover-meta"><span>CAREER REPORT · FY2026</span><span>FINANCE · AUDIT · STRATEGY</span><span>SEOUL</span></div>
+    <div class="cover-grid">
+      <div>
+        <ul class="role-line"><li>AI 기업 CFO</li><li>다찬 경영컨설팅 대표</li><li>전 삼정회계법인</li><li>한국공인회계사</li></ul>
+        <h1>Jooho<br>Kim.<span class="ko">김주호 · 金柱昊</span></h1>
+        <p class="lede">삼정회계법인에서 13년 9개월 동안 금융기관 감사와 회계 자문을 했습니다. 2026년 10월부터 <mark>AI 기업 CFO</mark>로 일하고 있습니다.</p>
+        <div class="cta">
+          <a class="btn solid" href="#contents">자세히 보기</a>
+          <a class="btn ghost" href="#ledger">경력 연혁</a>
+        </div>
+      </div>
+      <aside class="statement" aria-label="요약 경력표">
+        <div class="st-head">
+          <img src="portrait.jpg" alt="" width="560" height="722">
+          <div><h2>요약 경력표</h2><div class="sub mono">2026년 12월 기준</div></div>
+        </div>
+        <div class="st-row"><span class="lbl">회계법인 감사·자문</span><span class="dots"></span><span class="val">13년 9개월</span></div>
+        <div class="st-row"><span class="lbl">소속 본부</span><span class="dots"></span><span class="val">IM · ICE · B&amp;F</span></div>
+        <div class="st-row"><span class="lbl">주요 고객군</span><span class="dots"></span><span class="val">은행·금융그룹</span></div>
+        <div class="st-row"><span class="lbl">학위</span><span class="dots"></span><span class="val">학사 3 · MBA</span></div>
+        <div class="st-row"><span class="lbl">자격·등록</span><span class="dots"></span><span class="val">5종</span></div>
+        <div class="st-row total"><span class="lbl">현재</span><span class="dots"></span><span class="val">AI 기업 CFO</span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="figures">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">주요 지표<span class="en">Highlights</span></span><h2>경력 요약</h2></div>
+    <div class="figs rv">
+      <div class="fig"><div class="num" data-count="13">13<small>년</small></div><div class="what">회계법인 경력</div><div class="note">2013년 공채 입사, 2026년 9월 퇴사</div></div>
+      <div class="fig"><div class="num" data-count="3">3<small>개 회계연도</small></div><div class="what">시중은행 인차지</div><div class="note">FY2023~FY2025 외부감사 현장 총괄</div></div>
+      <div class="fig"><div class="num" data-count="72">72<small>명</small></div><div class="what">인차지로 총괄한 감사팀 규모</div><div class="split" aria-label="구성: 팀원 약 30명, 협업 인력 약 30명, 파트너·상급자 약 10명"><i style="flex:30"></i><i style="flex:30"></i><i style="flex:10"></i></div><div class="note">팀원 약 30 · 협업 인력 약 30 · 파트너·상급자 약 10<br>법인 내 두 번째 규모 감사팀</div></div>
+      <div class="fig"><div class="num" data-count="4">4<small>건</small></div><div class="what">회계기준원 공개 판단사항</div><div class="note">IFRS 16 정착지원 TF 논의 내용</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="about">
+  <div class="wrap letter">
+    <div class="rv portrait-col">
+      <span class="eyebrow">소개<span class="en">About</span></span>
+      <figure class="portrait">
+        <img src="portrait.jpg" alt="김주호 프로필 사진" width="560" height="722">
+        <figcaption>김주호 · AI 기업 CFO</figcaption>
+      </figure>
+    </div>
+    <div class="body rv">
+      <h2>안녕하세요, 공인회계사 김주호입니다.</h2>
+      <p>2013년 1월 삼정회계법인에 공채로 입사했습니다. Industrial Markets(IM)와 Information, Communications &amp; Entertainment(ICE) 본부에서 제조·정보통신 기업 감사를 했고, 이후 Banking &amp; Finance 본부에서 주로 은행과 금융지주를 감사했습니다. 카드사, 저축은행, 자산운용사도 맡았습니다. 2023년부터 3년간은 대형 시중은행 외부감사의 현장 책임자(인차지)를 지냈습니다.</p>
+      <p>자문 업무도 꽤 많이 했습니다. IFRS 9와 IFRS 16 도입, 은행 합병 회계통합, 시중은행 상주 회계자문, 카드사 내부회계관리제도 구축에 참여했습니다.</p>
+      <p>2026년 10월 AI 기업에 CFO로 합류해 경영기획과 재무, 원가 관리를 맡고 있습니다.</p>
+      <div class="sign">김주호<small>Jooho Kim</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="ledger">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">연혁<span class="en">Career Ledger</span></span><h2>경력 연혁</h2><p>항목을 누르면 세부 내용이 나옵니다.</p></div>
+    <div class="ledger-bar"><div class="filters" id="filters" role="group" aria-label="분류 선택"></div><div class="ledger-tools"><button type="button" class="ord" id="expAll">모두 펼치기</button><button type="button" class="ord" id="ord" aria-label="정렬: 최신순">최신순 ↓</button></div></div>
+    <div class="ledger" id="ledgerList"></div>
+  </div>
+</section>
+
+<section class="blk" id="contents">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">자세히 보기<span class="en">Contents</span></span><h2>목차</h2></div>
+    <nav class="toc rv" aria-label="목차">
+      <a href="#ch1"><span class="no">01</span><span class="tt">학력과 자격<span class="ds">학위 4개, 회계·세무·투자·부동산 자격</span></span><span class="ar">↓</span></a>
+      <a href="#ch2"><span class="no">02</span><span class="tt">삼정회계법인<span class="ds">금융기관 감사와 회계 자문, 2013~2026</span></span><span class="ar">↓</span></a>
+      <a href="#ch3"><span class="no">03</span><span class="tt">AI 기업 CFO<span class="ds">경영기획과 재무, 2026~</span></span><span class="ar">↓</span></a>
+      <a href="#ch4"><span class="no">04</span><span class="tt">리더십과 대외활동<span class="ds">다찬 경영컨설팅 대표, 리모델링 주택조합 추진·감사, 체육회 감사, MBA 반장</span></span><span class="ar">↓</span></a>
+      <a href="#teach"><span class="no">05</span><span class="tt">강의와 교육<span class="ds">임원 코칭, 실무 교육, 대학 강연</span></span><span class="ar">↓</span></a>
+      <a href="#life"><span class="no">06</span><span class="tt">숫자 밖에서<span class="ds">조정, 웨이트 트레이닝, 복싱</span></span><span class="ar">↓</span></a>
+    </nav>
+  </div>
+</section>
+
+<section class="blk" id="ch1">
+  <div class="wrap">
+    <div class="chap-head rv"><span class="cn">01</span><h2>학력과 자격</h2><p>학위 4개 · 자격과 등록 5종</p></div>
+    <div class="sub-h" style="margin-top:0">학력</div>
+    <div class="edu rv">
+      <div class="edu-card">
+        <h3>연세대학교 경영전문대학원</h3>
+        <div class="per">2022 ~ 2024 · 서울</div>
+        <p>경영학석사(Corporate MBA)<br>심화학습과정 재무 · 매니지먼트 이수</p>
+        <ul>
+          <li>101기 2반 반장</li>
+          <li>2023년 7월 네덜란드 Nyenrode Business Universiteit Global Study Tour “Sustainability” 참가(암스테르담)</li>
+          <li>수업 과제: 대체투자 기업분석, 경영과학, 마케팅 전략 팀 프로젝트</li>
+        </ul>
+      </div>
+      <div class="edu-card">
+        <h3>서강대학교</h3>
+        <div class="per">2006 ~ 2013 · 서울</div>
+        <p>이학사(화학) · 경영학사 · 경제학사<br>3개 학위 동시 취득</p>
+        <ul>
+          <li>재학 중 공인회계사 시험 합격(2012)</li>
+          <li>졸업 전 삼정회계법인 입사(2013년 1월)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sub-h">자격과 등록</div>
+    <div class="qual rv">
+      <div>
+        <h4>회계·세무</h4>
+        <ul>
+          <li>한국공인회계사<small>2012년 제47회 합격 · 2014년 등록 · 현재 등록 유지</small></li>
+          <li>세무대리업무 등록<small>국세청 · 2014년 등록, 2024년 갱신</small></li>
+        </ul>
+        <h4>투자 분석</h4>
+        <ul>
+          <li>CFA Program Level III Candidate<small>Level I·II 2012년 첫 응시에 합격</small></li>
+        </ul>
+      </div>
+      <div>
+        <h4>부동산·회생</h4>
+        <ul>
+          <li>공인중개사<small>2025년 제36회 합격 · 서울특별시</small></li>
+          <li>회생상담사<small>2018년 · (사)한국준법통제원, 국가등록민간자격</small></li>
+        </ul>
+      </div>
+      <div>
+        <h4>체육</h4>
+        <ul>
+          <li>생활스포츠지도사 2급(보디빌딩)<small>2021년 · 문화체육관광부, 국가자격</small></li>
+        </ul>
+        <h4>교육 과정</h4>
+        <ul>
+          <li>기술특례 IPO 과정 수료<small>금융투자협회(KIFIN) 집합교육 · 2026년 8월</small></li>
+          <li>직급별 감사 과정, ICA·Manager·EM 과정<small>삼정회계법인 · 2013~2023</small></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="ch2">
+  <div class="wrap">
+    <div class="chap-head rv"><span class="cn">02</span><h2>삼정회계법인</h2><p>금융기관 감사와 회계 자문</p></div>
+    <div class="org-head rv"><h3>삼정회계법인(KPMG Samjong)</h3><span class="per">2013.01 ~ 2026.09</span></div>
+    <p class="org-sub rv">감사부문 · Industrial Markets(IM) · Information, Communications &amp; Entertainment(ICE) · Banking &amp; Finance</p>
+    <div class="cols rv">
+      <div>
+        <div class="sub-h" style="margin-top:0">감사</div>
+        <ul class="blist">
+          <li>은행, 금융지주, 카드사, 저축은행, 증권사, 보험사, 자산운용사 외부감사</li>
+          <li>연결감사와 내부회계관리제도 감사, 미국 PCAOB 기준 그룹감사 참여</li>
+          <li>해외채권 발행 comfort letter</li>
+          <li>EM·ICA로 감사계획 수립, 예산·인력 관리, 감사위원회 보고자료 작성</li>
+          <li>Industrial Markets(IM)·Information, Communications &amp; Entertainment(ICE) 본부에서 제조·정보통신 기업 감사</li>
+        </ul>
+      </div>
+      <div>
+        <div class="sub-h" style="margin-top:0">자문·구축</div>
+        <ul class="blist">
+          <li>IFRS 9 도입 2건, IFRS 16 도입(그룹 계열사와 해외법인 포함)</li>
+          <li>은행 합병 회계처리와 회계통합 자문</li>
+          <li>시중은행 상주 회계자문(2년)</li>
+          <li>카드사·금융그룹 내부회계관리제도 구축과 고도화</li>
+          <li>자산운용사 GIPS 인증, 금융기관 인수 실사 보고서 검토</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub-h">맡았던 감사 현장</div>
+    <div class="tbl-wrap rv">
+      <table class="tbl">
+        <thead><tr><th>기간</th><th>고객 유형</th><th>역할</th><th>한 일</th></tr></thead>
+        <tbody>
+          <tr><td>FY2023~25</td><td>대형 시중은행</td><td>팀장 → 인차지</td><td>초도감사 연결·정책 팀장으로 시작해 인차지로 현장 총괄. 감사위원회·경영진 보고, 해외점포·종속회사 감사 조율</td></tr>
+          <tr><td>FY2023~25</td><td>대형 금융지주</td><td>그룹감사</td><td>미국 PCAOB 기준 그룹감사 중 은행 부문 담당</td></tr>
+          <tr><td>FY2023~25</td><td>저축은행</td><td>EM</td><td>부실 위험이 큰 PF 대출채권 중심의 위험기반 감사</td></tr>
+          <tr><td>2022</td><td>저축은행</td><td>EM</td><td>전기 부정 사건 발생 회사. 내부통제 취약점 우선 점검</td></tr>
+          <tr><td>2022</td><td>금융그룹 계열 비금융사</td><td>ICA(초도감사)</td><td>IFRS 전환, 취득원가 배분(PPA), 계속기업가정, 부정위험 검토</td></tr>
+          <tr><td>2021~22</td><td>자산운용사</td><td>ICA</td><td>계열사 관련 회계 이슈와 자본거래 감사</td></tr>
+          <tr><td>2020~22</td><td>대부업 금융그룹</td><td>EM</td><td>결산 인력·시스템이 부족한 회사의 결산 절차 개선 지원. 팀원 대상 회사 구조·감사방법론 교육</td></tr>
+          <tr><td>2017~18</td><td>금융지주</td><td>Sub-ICA</td><td>은행·증권·보험·운용 자회사 회계 이슈 관리, 자회사 감사인과 그룹감사 조율</td></tr>
+          <tr><td>2017</td><td>카드사</td><td>ICA(초도감사)</td><td>감사계획 수립, 카드자산 감사조서 체계 구축</td></tr>
+          <tr><td>2015~17</td><td>증권사·금융지주</td><td>Sub-ICA</td><td>유가증권 감사 담당</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-h">대표 프로젝트</div>
+    <div class="notes" id="noteDone"></div>
+
+    <div class="sub-h">감사 현장 운영</div>
+    <ul class="blist rv" style="max-width:46em">
+      <li>회사와 감사팀 사이의 실무 이견 조정. 공시 전까지 회사가 할 일을 명확히 정리해 감사 지연 방지</li>
+      <li>팀원별 업무 범위와 목적을 설명한 뒤 업무 위임</li>
+      <li>주요 이슈를 제때 보고해 담당 파트너의 판단 지원</li>
+      <li>감사 대상 데이터와 감사절차를 대응시킨 점검표로 절차 누락 방지</li>
+      <li>매월 팀원 대상 감사방법론·회계 이슈 강의</li>
+    </ul>
+  </div>
+</section>
+
+<section class="blk" id="ch3">
+  <div class="wrap">
+    <div class="chap-head rv"><span class="cn">03</span><h2>AI 기업 CFO</h2><p>경영기획 · 재무</p></div>
+    <div class="org-head rv"><h3>AI 기업 CFO</h3><span class="per">2026.10 ~ 현재</span></div>
+    <p class="org-sub rv">경영기획, 재무회계, 인사·총무, 법무, 해외법인 관리</p>
+    <div class="cols rv">
+      <div>
+        <div class="sub-h" style="margin-top:0">맡은 범위</div>
+        <ul class="blist">
+          <li>경영기획, 재무회계, 인사·총무, 법무, 해외법인 관리</li>
+        </ul>
+      </div>
+      <div>
+        <div class="sub-h" style="margin-top:0">업무 기준</div>
+        <ul class="blist">
+          <li>파이프라인, 계약, 검수, 매출 인식, 수금을 단계별로 구분해 관리</li>
+          <li>모든 숫자에 출처 표기, 미확정 값은 별도 표시</li>
+          <li>대표 보고용 자료와 실무 공유용 자료 분리</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="ch4">
+  <div class="wrap">
+    <div class="chap-head rv"><span class="cn">04</span><h2>리더십과 대외활동</h2><p>경영컨설팅 대표, 주택조합·체육회 감사, MBA 반장, 채용 활동</p></div>
+    <div class="org-head rv"><h3>다찬 경영컨설팅</h3><span class="per">대표 · 2027.01 개업 예정</span></div>
+    <p class="org-sub rv">개인사업자 · 경영 컨설팅업</p>
+    <p class="rv" style="max-width:44em;margin:0 0 56px">2027년 1월 개업 예정입니다. 회계법인 감사·자문과 CFO 실무 경험을 바탕으로 성장기업과 금융·공동체 조직의 재무·거버넌스 자문을 준비하고 있습니다.</p>
+    <div class="org-head rv"><h3>서울 소재 리모델링 주택조합</h3><span class="per">2019 ~ 현재</span></div>
+    <p class="org-sub rv">추진 초기 주민 제안 → 2020년 조합 설립 → 조합 감사(회계·업무감사, 조합원 소통)</p>
+    <p class="rv" style="max-width:44em;margin:0 0 24px">살고 있는 아파트의 리모델링 추진 초기에 주민으로 참여해 입주자대표회의에 안건을 냈습니다. 2020년 조합 설립 후에는 감사로서 예산 집행과 조합 업무를 점검하고, 조합원 소식지를 직접 쓰고 있습니다.</p>
+    <div class="figs rv" style="margin-bottom:8px">
+      <div class="fig"><div class="num">37<small>호</small></div><div class="what">조합원 소식지</div><div class="note">2020년 2월 제1호부터 2025년 12월 제37호까지 직접 기획·작성·검수</div></div>
+      <div class="fig"><div class="num">600<small>세대</small></div><div class="what">조합원 규모</div><div class="note">약 600세대 대상 진행상황 설명</div></div>
+      <div class="fig"><div class="num">2020<small>.06</small></div><div class="what">조합설립인가</div><div class="note">5월 창립총회, 6월 구청 인가</div></div>
+      <div class="fig"><div class="num">2022<small>.03</small></div><div class="what">도시계획심의 원안가결</div><div class="note">구 도시계획위원회</div></div>
+    </div>
+
+    <div class="sub-h">직접 한 일</div>
+    <div class="tbl-wrap rv">
+      <table class="tbl tbl-role">
+        <thead><tr><th>역할</th><th>한 일</th></tr></thead>
+        <tbody>
+          <tr><td>주민 제안</td><td>2020년 1월 입주자대표회의에 리모델링 안건 제출. 동의 소유주를 공동제안자로 모으고 회의 결과를 주민에게 공유</td></tr>
+          <tr><td>소식지</td><td>창립총회, 시공사 선정, 안전진단, 도시계획심의, 총회 안건을 단계별로 검토해 조합원 소식지로 작성(제1~37호). 조합 내 조합원 소통 담당</td></tr>
+          <tr><td>회계·업무감사</td><td>2021년 감사보고서 서명 및 조합원 설명. 지출의 예산·목적 부합 여부를 사전·사후 점검하고, 2023년부터 자금수지계산서로 분기별 예산 집행 감사</td></tr>
+          <tr><td>특별감사</td><td>2022년 조합원 제보에 따른 특별감사 실시, 규정 위반 여부 판단 및 후속조치 요구. 이사·대의원 충원 때 사업 단계별 필요 전문성과 기구별 역할에 대한 감사 의견 제출</td></tr>
+          <tr><td>총회·재무 설명</td><td>운영비·사업비 예산, 결산, 계약 추인, 규약 개정 안건 설명. 일반분양 전 외주비(미완성공사)와 시공사 차입금이 재무제표에 표시되는 방식 설명. 규약 개정안은 법무법인과 공동 검토</td></tr>
+          <tr><td>사업성·일정 분석</td><td>법령 해석 변화와 서울시 사전자문 신설로 일정이 늘어난 사유 설명. 공사비·일반분양 수입이 분담금에 미치는 영향, 설계 변경이 안전성검토·교통심의·공사비에 미치는 영향 분석</td></tr>
+          <tr><td>시공사 선정·견학</td><td>2020년 현장설명회, 입찰 방식, 제안서, 선정총회, 이주비·금융 조건 검토. 2025년 선도 단지 견학 3회 진행 후 적용 사항을 보고서로 정리</td></tr>
+          <tr><td>입주자대표회의 협업</td><td>조합과 입주자대표회의의 역할 구분 설명, 안전진단·석면조사·환경평가 등 단지 협조 사항 연계. 2024년 제1회 조합원 간담회 안내</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-h">사업 단계별 경과</div>
+    <div class="tbl-wrap rv">
+      <table class="tbl tbl-role">
+        <thead><tr><th>시기</th><th>단계</th></tr></thead>
+        <tbody>
+          <tr><td>2019~2020 상반기</td><td>사업설명회, 동의서 진행. 2020년 5월 창립총회, 6월 조합설립인가</td></tr>
+          <tr><td>2020 하반기</td><td>설계 가안으로 시공사 입찰, 선정총회</td></tr>
+          <tr><td>2021</td><td>안전진단 현장조사와 잠정 B등급, 도시계획심의 준비</td></tr>
+          <tr><td>2022</td><td>3월 구 도시계획위원회 원안가결</td></tr>
+          <tr><td>2023~2024</td><td>건축심의 접수, 필로티 해석 변화와 서울시 사전자문 신설에 따른 계획 조정, 사업기간 연장</td></tr>
+          <tr><td>2025</td><td>선도 단지 견학, 교육환경평가 준비, 12월 총회에서 안전성검토·설계 용역 계약 안건 설명</td></tr>
+          <tr><td>2026</td><td>건축심의 보완접수와 1차 안전성 검토 자료 보완, 전문기관 검증 용역 협의</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-h">그 밖의 활동</div>
+    <div class="gov three rv">
+      <div class="edu-card">
+        <h3>서울특별시 성동구체육회 회계감사</h3>
+        <div class="per">2021.02 ~ 현재 · 임명</div>
+        <ul>
+          <li>업무·행정·자금·회계 전반에 대한 내부감사</li>
+          <li>결산 자료의 합계, 계정 분류, 지침 위배 여부 점검</li>
+        </ul>
+      </div>
+      <div class="edu-card">
+        <h3>연세 MBA 101기 2반 반장</h3>
+        <div class="per">2022 ~ 2024</div>
+        <ul>
+          <li>교수진·학우 간 연락과 공지 담당</li>
+          <li>졸업 1주년·2주년 모임 기획, 수요조사와 일정 조율</li>
+        </ul>
+      </div>
+      <div class="edu-card">
+        <h3>삼정회계법인 채용 활동</h3>
+        <div class="per">2013 ~ 2015</div>
+        <ul>
+          <li>서강대·이화여대 Recruiting TFT</li>
+          <li>이화여대 CPA Day 대표회계사 강연</li>
+          <li>2014년 Recruiter of the Year 수상</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="teach">
+  <div class="wrap">
+    <div class="chap-head rv"><span class="cn">05</span><h2>강의와 교육</h2></div>
+    <div class="pubs" id="pubList"></div>
+  </div>
+</section>
+
+<section class="blk" id="life">
+  <div class="wrap">
+    <div class="chap-head rv"><span class="cn">06</span><h2>숫자 밖에서</h2><p>조정 · 웨이트 트레이닝 · 복싱</p></div>
+    <div class="hobbies rv" id="hobList"></div>
+  </div>
+</section>
+
+<section class="blk" id="spec">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">역량<span class="en">Capabilities</span></span><h2>역량별 경험</h2></div>
+    <dl class="spec rv" id="specList"></dl>
+  </div>
+</section>
+
+<section class="blk" id="contact" style="border-bottom:0">
+  <div class="wrap contact">
+    <div class="rv">
+      <span class="eyebrow">연락<span class="en">Contact</span></span>
+      <p class="big">전화나 이메일로 연락 주세요.</p>
+    </div>
+    <div class="mailbox rv">
+      <span class="eyebrow">휴대전화</span>
+      <div class="addr" id="phone">010-6628-8701</div>
+      <div class="cta">
+        <a class="btn solid" href="tel:01066288701" target="_top">전화 걸기</a>
+        <a class="btn ghost" href="sms:01066288701" target="_top">문자 보내기</a>
+        <button class="btn ghost" id="copyPhone" type="button">번호 복사</button>
+      </div>
+      <span class="copied" id="copiedPhone" role="status"></span>
+      <hr class="mb-rule">
+      <span class="eyebrow">이메일</span>
+      <div class="addr" id="addr">kjhmouth@gmail.com</div>
+      <div class="cta">
+        <a class="btn ghost" href="mailto:kjhmouth@gmail.com" target="_top">메일 쓰기</a>
+        <button class="btn ghost" id="copyBtn" type="button">주소 복사</button>
+      </div>
+      <span class="copied" id="copied" role="status"></span>
+      <div class="topics"><span>성장기업 재무 체계</span><span>내부회계관리제도</span><span>기술특례 IPO 준비</span><span>금융기관 회계</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<nav class="dock" id="dock" aria-label="바로가기">
+  <a class="call" id="dockCall" href="#contact" aria-label="연락하기" title="연락하기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+  <button type="button" id="toTop" aria-label="맨 위로" title="맨 위로"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+</nav>
+
+<footer>
+  <div class="wrap">
+    <div class="dl-row" data-dl hidden><button class="btn ghost" type="button" data-dl-go="full">HTML 내려받기(전체)</button><button class="btn ghost" type="button" data-dl-go="safe">HTML 내려받기(개인정보 제외)</button></div>
+    <p class="fine mono">© 2026 Jooho Kim · 김주호 · <a href="/" style="color:inherit">다찬 경영컨설팅</a></p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="app">
+(function(){
+  /* ---------- 내용 데이터: 여기만 고치면 페이지가 바뀝니다 ---------- */
+  var CATS = {all:"전체", career:"경력", advisory:"주요 프로젝트", edu:"학력·자격", outside:"대외활동"};
+  var LEDGER = [
+    {s:2027.01, per:"2027.01 개업 예정", cat:"outside", title:"다찬 경영컨설팅 대표", org:"개인사업자 · 경영 컨설팅업", items:[]},
+    {s:2026.10, per:"2026.10 ~ 현재", cat:"career", title:"AI 기업 CFO 합류", org:"경영기획·재무 총괄", items:["경영기획, 재무회계, 인사·총무, 법무, 해외법인 관리 총괄"]},
+    {s:2026.08, per:"2026.08", cat:"edu", title:"기술특례 IPO 과정 수료", org:"금융투자협회(KIFIN) 집합교육 · 현장 참석", items:[]},
+    {s:2025.10, per:"2025", cat:"edu", title:"공인중개사 시험 합격", org:"제36회 공인중개사 자격시험", items:[]},
+    {s:2024.02, per:"2024.02", cat:"edu", title:"연세대학교 경영학석사(Corporate MBA)", org:"심화학습과정 재무·매니지먼트 이수", items:["101기 2반 반장","2023년 네덜란드 Nyenrode Business Universiteit 지속가능성 Global Study Tour 참가"]},
+    {s:2023.07, per:"FY2023 ~ FY2025", cat:"advisory", title:"대형 시중은행 외부감사 인차지", org:"3개 회계연도 · 최대 72명 감사팀 총괄", items:["초도감사 연결·정책 팀장으로 시작해 2023년 3분기부터 인차지","72명 구성: 팀원 약 30명, 협업 인력 약 30명, 파트너·상급자 약 10명(법인 내 두 번째 규모)","감사위원회·경영진 보고, 본점·해외점포·종속회사 감사 일정 조율","미국 PCAOB 기준 그룹감사, 해외채권 발행 comfort letter 병행"]},
+    {s:2021.02, per:"2021.02 ~ 현재", cat:"outside", title:"서울특별시 성동구체육회 회계감사", org:"업무·행정·자금·회계 내부감사", items:["업무·행정·자금·회계 전반 내부감사","결산 자료의 합계, 계정 분류, 지침 위배 여부 점검"]},
+    {s:2021.01, per:"2021 ~ 2022", cat:"advisory", title:"카드사 내부회계관리제도 구축·고도화·평가", org:"현장 책임자(ICA)", items:["회사 내부회계 담당자, 현업 부서, 외부감사인과 협의","후속 충당금 고도화·평가 지원 업무 수임"]},
+    {s:2019.04, per:"2019.04 ~ 2021.04", cat:"advisory", title:"시중은행 상주 회계자문", org:"2년간 상주 회계자문역", items:["매주 서면 질의회신과 주간보고, 수시 구두자문과 회계교육","경영계획·손익관리·자금계획 수립 지원"]},
+    {s:2019.01, per:"2019 ~ 현재", cat:"outside", title:"리모델링주택조합 추진·감사", org:"약 600세대 · 2020년 조합 설립 후 감사", items:["2020년 1월 입주자대표회의에 리모델링 안건 직접 제출","조합원 소식지 제1~37호 직접 기획·작성·검수(2020~2025)","예산 집행 분기 감사, 2022년 특별감사"]},
+    {s:2018.01, per:"2018 ~ 2019", cat:"advisory", title:"국책은행 그룹 IFRS 16(리스) 도입", org:"현장 책임자(ICA) · 계열사와 해외법인 포함", items:["리스 판단, 정책·매뉴얼, 요건정의, 시스템 테스트, 공시까지 총괄","판단사항 4건이 한국회계기준원 정착지원 TF 논의 내용으로 공개","해외법인 적용과 영문 교육자료 작성"]},
+    {s:2015.01, per:"2015 ~ 2018", cat:"advisory", title:"IFRS 9 도입 프로젝트 2건", org:"금융그룹 계열사(ICA) · 특수은행(Sub-ICA)", items:["2015~2016 금융그룹 계열사: 기대신용손실 요건정의, 계정과목 체계, 손익·BIS비율 영향 분석","2017~2018 특수은행: SPPI 테스트, 사업모형 판단, 분개 규칙 설계, 통합테스트"]},
+    {s:2014.01, per:"2014 ~ 2015", cat:"advisory", title:"대형 은행 합병 회계·재무 자문", org:"합병자문과 회계통합", items:["합병 회계처리, 추정 재무제표와 손익·현금흐름 전망 검토","인가서류 지원과 회계통합 자문"]},
+    {s:2013.02, per:"2013.02", cat:"edu", title:"서강대학교 졸업 · 학사 3개 학위", org:"이학사(화학) · 경영학사 · 경제학사", items:[]},
+    {s:2013.01, per:"2013.01 ~ 2026.09", cat:"career", title:"삼정회계법인 입사", org:"KPMG Samjong · 13년 9개월 · IM · ICE · Banking & Finance", items:["Industrial Markets(IM)·Information, Communications & Entertainment(ICE) 본부에서 제조·정보통신 기업 감사","Banking & Finance 본부에서 은행·금융지주·카드·저축은행·증권·보험·자산운용사 감사","EM·ICA로 여러 감사현장 운영, 팀원 대상 월례 강의"]},
+    {s:2012.08, per:"2012", cat:"edu", title:"공인회계사 시험 합격", org:"제47회 · 서강대 재학 중", items:["2014년 등록, 현재 등록 유지"]},
+    {s:2012.06, per:"2012 ~", cat:"edu", title:"CFA Level I·II 합격", org:"CFA Institute · 현재 Level III Candidate", items:["Level I(2012년 2월), Level II(2012년 6월) 모두 첫 응시에 합격"]}
+  ];
+
+  var NOTES = [
+    {st:"done", title:"시중은행 외부감사 인차지", where:"삼정회계법인 · FY2023~FY2025", body:"국내 대형 시중은행 외부감사를 3개 회계연도 동안 현장 책임자로 맡았습니다.", role:"초도감사 연결·정책 팀장에서 인차지로. 팀원 약 30명, 협업 인력 약 30명, 파트너·상급자 약 10명 사이 조율. 감사위원회·경영진 보고", res:"PCAOB 기준 그룹감사, 해외채권 발행 comfort letter 병행", kpi:[["3개","회계연도"],["72명","감사팀 총괄"]]},
+    {st:"done", title:"IFRS 9·16 도입", where:"특수은행 · 국책은행 그룹", body:"새 회계기준 도입 프로젝트에서 기준서 해석부터 회계정책, 시스템 요건, 공시까지 맡았습니다.", role:"IFRS 9 분류·측정 정책 수립과 시스템 테스트, IFRS 16 도입 총괄(해외법인 포함)", res:"리스 판단사항 4건이 한국회계기준원 정착지원 TF 논의 내용으로 공개", kpi:[["2개","기준서"],["4건","판단사항 공개"]]},
+    {st:"done", title:"은행 합병 회계·재무 자문", where:"대형 은행 · 2014~2015", body:"대형 은행 합병 과정에서 회계처리와 합병 후 재무구조를 검토했습니다.", role:"합병 회계처리, 추정 재무제표·손익·현금흐름 전망 검토, 인가 서류 작성 지원", res:"합병 후 회계통합 자문까지 수행", kpi:[["2년","자문 기간"]]},
+    {st:"done", title:"카드사 내부회계관리제도", where:"카드사 · 2021~2022", body:"카드사 내부회계관리제도를 구축하고 고도화한 뒤 운영 평가까지 맡았습니다.", role:"현장 책임자(ICA). 회사 내부회계 담당자, 현업 부서, 외부감사인과 협의", res:"인력 부족을 겪던 회사에 평가 지원 업무를 제안해 추가 수임", kpi:[["3단계","구축·고도화·평가"]]}
+  ];
+  var SPEC = [
+    ["재무·회계", "<b>공인회계사, Big4 회계법인 13년.</b> 금융기관 연결감사, 내부회계관리제도, SOX, PCAOB"],
+    ["회계기준 도입", "<b>IFRS 9·16</b> 도입 프로젝트 총괄, 회계기준원 TF 판단사항 4건 공개"],
+    ["금융 자문·자본시장", "은행 합병 자문, 은행 상주 회계자문, <b>해외채권 발행 comfort letter</b>, 금융기관 인수 실사 보고서 검토"],
+    ["성장기업 CFO", "<b>경영기획·재무회계</b>, 인사·총무, 법무, 해외법인 관리 총괄"],
+    ["관리회계", "<b>활동기준원가·표준원가 모델</b>, 매출원가 프로세스, 비용 절감 후보 분석"],
+    ["거버넌스", "직제·위임전결 규정 설계, 주주총회 자료 검토, <b>리모델링 조합과 체육회 감사</b>"],
+    ["조직 운영", "<b>최대 72명 감사팀</b> 총괄(법인 내 두 번째 규모), 매월 팀원 대상 강의, Recruiter of the Year"],
+    ["해외 업무", "해외점포·종속회사 감사 조율, 외국계 금융기관 감사, <b>해외법인 회계 구축</b>"],
+    ["학습", "연세 MBA 재무·매니지먼트 심화, <b>CFA Level III Candidate</b>, 금융투자협회 기술특례 IPO 과정 수료, 세무대리업무 등록, 공인중개사"]
+  ];
+
+  var PUBS = [
+    {d:"2026", t:"기업 임원 재무 의사결정 코칭 강의 6회", k:"통신 대기업 B2B 임원 대상, 회당 90분. 회차마다 주제를 달리해 매출·이익·현금흐름과 투자 판단 사례를 다룸"},
+    {d:"2025~2026", t:"금융그룹 내부회계관리제도 교육안", k:"회계·공시 담당자 대상 실무 사례 중심 교육 기획"},
+    {d:"EM 재직 시", t:"감사팀 월례 강의", k:"팀원 대상 감사방법론·회계 이슈 강의(매월)"},
+    {d:"2023", t:"대학 강연 「조직설계」", k:"비공식 조직과 사내 소통 구조"},
+    {d:"2013", t:"이화여대 CPA Day", k:"대표회계사로 강연과 질의응답"}
+  ];
+
+  var HOBBIES = [
+    {b:"전국대회 3위", t:"조정", p:"‘무한도전’ 조정 편을 보고 시작했습니다. 조정클럽에서 활동하며 2019년 대한조정협회장배 생활체육대회 팀 부문 3위를 했습니다."},
+    {b:"생활스포츠지도사 2급", t:"웨이트 트레이닝", p:"2021년 보디빌딩 종목 자격을 땄습니다. 체형 교정 운동에 관심이 많습니다."},
+    {b:"1년 차", t:"복싱", p:"2025년 겨울에 시작해 지금은 스파링을 배우고 있습니다."}
+  ];
+  /* --------------------------------------------------------------------- */
+
+  function el(tag, cls, html){var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e;}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]});}
+  var store=null; try{store=window.localStorage}catch(e){}
+
+  // 연혁
+  var list=document.getElementById('ledgerList'), filters=document.getElementById('filters'), cur='all';
+  try{var saved=store&&store.getItem('jk-filter'); if(saved&&CATS[saved]) cur=saved;}catch(e){}
+  Object.keys(CATS).forEach(function(k){
+    var n=k==='all'?LEDGER.length:LEDGER.filter(function(x){return x.cat===k}).length;
+    var b=el('button',null,esc(CATS[k])+'<span class="count">'+n+'</span>'); b.type='button'; b.id='f-'+k;
+    b.setAttribute('aria-pressed',String(k===cur));
+    b.addEventListener('click',function(){cur=k; try{store&&store.setItem('jk-filter',k)}catch(e){} renderLedger(); [].forEach.call(filters.children,function(x){x.setAttribute('aria-pressed',String(x===b))});});
+    filters.appendChild(b);
+  });
+  var asc=false, ordBtn=document.getElementById('ord');
+  ordBtn.addEventListener('click',function(){asc=!asc; ordBtn.textContent=asc?'과거순 ↑':'최신순 ↓'; ordBtn.setAttribute('aria-label',asc?'정렬: 과거순':'정렬: 최신순'); renderLedger();});
+  function renderLedger(){
+    list.innerHTML='';
+    LEDGER.filter(function(x){return cur==='all'||x.cat===cur}).sort(function(a,b){return asc?a.s-b.s:b.s-a.s}).forEach(function(x,i){
+      var has=x.items.length>0;
+      var r=el('div','entry'+(has?'':' static'));
+      r.innerHTML='<div class="per">'+esc(x.per)+'</div><span class="tag">'+esc(CATS[x.cat])+'</span>'+
+        '<div class="main"><h3>'+esc(x.title)+'</h3><div class="org">'+esc(x.org)+'</div>'+
+        (has?'<div class="more"><div><ul>'+x.items.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div></div>':'')+
+        '</div><div class="tog" aria-hidden="true">+</div>';
+      if(has){
+        r.tabIndex=0; r.setAttribute('role','button'); r.setAttribute('aria-expanded','false');
+        var t=function(){var o=r.classList.toggle('open'); r.setAttribute('aria-expanded',String(o));};
+        r.addEventListener('click',t); r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});
+        if(i===0){r.classList.add('open'); r.setAttribute('aria-expanded','true');}
+      }
+      list.appendChild(r);
+    });
+  }
+  renderLedger();
+  var expAll=document.getElementById('expAll');
+  expAll.addEventListener('click',function(){
+    var rows=list.querySelectorAll('.entry:not(.static)'), open=expAll.textContent==='모두 펼치기';
+    [].forEach.call(rows,function(r){r.classList.toggle('open',open); r.setAttribute('aria-expanded',String(open));});
+    expAll.textContent=open?'모두 접기':'모두 펼치기';
+  });
+
+  // 대표 업무
+  function renderNotes(arr, box, prefix){ arr.forEach(function(n,i){
+    var c=el('article','note-card rv');
+    c.innerHTML='<div class="note-top"><span class="nno">'+prefix+' '+(i+1)+'</span><span class="status '+n.st+'">'+esc(n.lbl||(n.st==='done'?'완료':'진행 중'))+'</span></div>'+
+      '<h3>'+esc(n.title)+'</h3><div class="where">'+esc(n.where)+'</div><p>'+esc(n.body)+'</p>'+
+      '<details class="foot"><summary>맡은 역할과 결과</summary><dl><dt>역할</dt><dd>'+esc(n.role)+'</dd><dt>결과</dt><dd>'+esc(n.res)+'</dd></dl></details>'+
+      '<div class="kpi">'+n.kpi.map(function(k){return '<div><b>'+esc(k[0])+'</b>'+esc(k[1])+'</div>'}).join('')+'</div>';
+    box.appendChild(c);
+  }); }
+  renderNotes(NOTES, document.getElementById('noteDone'), '프로젝트');
+
+  // 역량
+  var sl=document.getElementById('specList');
+  SPEC.forEach(function(s){var r=el('div','spec-row'); r.innerHTML='<dt>'+esc(s[0])+'</dt><dd>'+s[1]+'</dd>'; sl.appendChild(r);});
+
+  // 강의
+  var pl=document.getElementById('pubList');
+  PUBS.forEach(function(p){var a=el('div','pub'); a.innerHTML='<span class="mono k">'+esc(p.d)+'</span><div><h3>'+esc(p.t)+'</h3><span class="k">'+esc(p.k)+'</span></div>'; pl.appendChild(a);});
+
+  // 취미
+  var hl=document.getElementById('hobList');
+  HOBBIES.forEach(function(h){var d=el('div','hob'); d.innerHTML='<span class="badge">'+esc(h.b)+'</span><h3>'+esc(h.t)+'</h3><p>'+esc(h.p)+'</p>'; hl.appendChild(d);});
+
+  // 이메일 복사
+  var cpE=document.getElementById('copyBtn'); if(cpE) cpE.addEventListener('click',function(){
+    var box=document.getElementById('addr'), msg=document.getElementById('copied');
+    function sel(){var r=document.createRange(); r.selectNodeContents(box); var s=getSelection(); s.removeAllRanges(); s.addRange(r); msg.textContent='주소를 선택했습니다. Ctrl+C로 복사하세요';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(box.textContent).then(function(){msg.textContent='복사했습니다';},sel);} else sel();
+  });
+
+  // 전화번호 복사
+  var cpP=document.getElementById('copyPhone'); if(cpP) cpP.addEventListener('click',function(){
+    var box=document.getElementById('phone'), msg=document.getElementById('copiedPhone');
+    function sel(){var r=document.createRange(); r.selectNodeContents(box); var s=getSelection(); s.removeAllRanges(); s.addRange(r); msg.textContent='번호를 선택했습니다. 길게 눌러 복사하세요';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(box.textContent).then(function(){msg.textContent='번호를 복사했습니다';},sel);} else sel();
+  });
+
+  // 바로가기 단추: 휴대폰에서는 바로 전화, 컴퓨터에서는 연락 섹션으로
+  var dock=document.getElementById('dock'), dockCall=document.getElementById('dockCall');
+  var telA=document.querySelector('#contact a[href^="tel:"]');
+  if(dockCall&&telA&&matchMedia('(pointer:coarse)').matches){dockCall.href=telA.getAttribute('href'); dockCall.target='_top'; dockCall.setAttribute('aria-label','전화 걸기'); dockCall.title='전화 걸기';}
+  document.getElementById('toTop').addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'});});
+  var cover=document.getElementById('cover');
+  function dockToggle(){dock.classList.toggle('show', cover.getBoundingClientRect().bottom<0);}
+  addEventListener('scroll',dockToggle,{passive:true}); dockToggle();
+
+  // 화면 테마
+  var root=document.documentElement;
+  try{var th=store&&store.getItem('jk-theme'); if(th) root.setAttribute('data-theme',th);}catch(e){}
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    var a=root.getAttribute('data-theme'); var dark=a? a==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next=dark?'light':'dark'; root.setAttribute('data-theme',next); try{store&&store.setItem('jk-theme',next)}catch(e){}
+  });
+
+  // HTML 파일 내려받기: 사진까지 한 파일에 담아 저장
+  var toast=document.getElementById('toast'), dlApi=null, photo=null, toastT;
+  function say(t){ if(!toast) return; toast.textContent=t; toast.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(function(){toast.classList.remove('show')},3500); }
+  function loadPhoto(){
+    return fetch('portrait.jpg').then(function(r){ if(!r.ok) throw new Error('photo'); return r.blob(); }).then(function(b){
+      return new Promise(function(res,rej){ var f=new FileReader(); f.onload=function(){res(f.result)}; f.onerror=rej; f.readAsDataURL(b); });
+    }).then(function(u){ photo=u; }).catch(function(){});
+  }
+  function buildHTML(safe){
+    var ph=(document.getElementById('phone')||{}).textContent||'', em=(document.getElementById('addr')||{}).textContent||'';
+    var c=document.documentElement.cloneNode(true);
+    c.removeAttribute('data-theme');
+    ['ledgerList','filters','noteDone','noteWata','specList','pubList','hobList'].forEach(function(id){ var e=c.querySelector('#'+id); if(e) e.innerHTML=''; });
+    [].forEach.call(c.querySelectorAll('[data-dl],[data-dl-x],#toast,meta[http-equiv]'),function(e){ e.remove(); });
+    [].forEach.call(c.querySelectorAll('script'),function(s){ if(s.id!=='app') s.remove(); });
+    [].forEach.call(c.querySelectorAll('.pre'),function(e){ e.classList.remove('pre'); });
+    [].forEach.call(c.querySelectorAll('#nav a.on'),function(e){ e.classList.remove('on'); });
+    var n=c.querySelector('#nav'); if(n) n.classList.remove('open');
+    var d=c.querySelector('#dock'); if(d) d.classList.remove('show');
+    var p=c.querySelector('#progress'); if(p) p.removeAttribute('style');
+    if(photo) [].forEach.call(c.querySelectorAll('img[src="portrait.jpg"]'),function(i){ i.setAttribute('src',photo); });
+    if(safe){
+      [].forEach.call(c.querySelectorAll('.portrait,.st-head img,#dockCall'),function(e){ e.remove(); });
+      var big=c.querySelector('#contact .big'); if(big) big.textContent='연락처는 요청하시면 따로 알려 드립니다.';
+      var mb=c.querySelector('#contact .mailbox'); if(mb){ var tp=mb.querySelector('.topics'); mb.innerHTML='<span class="eyebrow">관심 분야</span>'; if(tp) mb.appendChild(tp); }
+    }
+    var out='<!DOCTYPE html>\n'+c.outerHTML;
+    if(safe){ [ph.trim(), ph.replace(/\D/g,''), em.trim()].forEach(function(s){ if(s.length>5) out=out.split(s).join(''); }); }
+    return out;
+  }
+  function saveHTML(safe){
+    if(!dlApi) return;
+    dlApi.save({filename:safe?'김주호 포트폴리오 공개용.html':'김주호 포트폴리오.html', data:buildHTML(safe)}).then(function(){ say('HTML 파일을 저장했습니다'); }).catch(function(e){
+      var code=e&&e.code;
+      if(code==='declined') say('내려받기를 취소했습니다');
+      else if(code==='rate_limited') say('잠시 후 다시 눌러 주세요');
+      else if(code==='host_unavailable') say('이 앱에서는 저장할 수 없습니다. 브라우저나 컴퓨터에서 열어 주세요');
+      else say('HTML 파일을 저장할 수 없습니다');
+    });
+  }
+  var dlBtn=document.getElementById('dlBtn'), dlMenu=document.getElementById('dlMenu');
+  function menu(o){ if(!dlMenu||!dlBtn) return; dlMenu.hidden=!o; dlBtn.setAttribute('aria-expanded',String(o)); }
+  if(dlBtn) dlBtn.addEventListener('click',function(e){ e.stopPropagation(); menu(dlMenu.hidden); });
+  document.addEventListener('click',function(e){ if(dlMenu&&!dlMenu.hidden&&!dlMenu.contains(e.target)) menu(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') menu(false); });
+  [].forEach.call(document.querySelectorAll('[data-dl-go]'),function(b){ b.addEventListener('click',function(){ menu(false); saveHTML(b.getAttribute('data-dl-go')==='safe'); }); });
+  if(window.claude && typeof window.claude.use==='function'){
+    window.claude.use('downloads').then(function(api){
+      if(!api) return; dlApi=api; loadPhoto();
+      [].forEach.call(document.querySelectorAll('[data-dl]'),function(e){ e.hidden=false; });
+    }).catch(function(){});
+  }
+
+  // 모바일 메뉴
+  var nav=document.getElementById('nav'), mb=document.getElementById('menuBtn');
+  mb.addEventListener('click',function(){var o=nav.classList.toggle('open'); mb.setAttribute('aria-expanded',String(o));});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open'); mb.setAttribute('aria-expanded','false');}});
+
+  // 진행 막대와 현재 메뉴
+  var prog=document.getElementById('progress'), links=[].slice.call(nav.querySelectorAll('a'));
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-innerHeight; prog.style.transform='scaleX('+(h>0?scrollY/h:0)+')';
+    var curA=null; links.forEach(function(a){var s=document.querySelector(a.getAttribute('href')); if(s&&s.getBoundingClientRect().top<120) curA=a;});
+    links.forEach(function(a){a.classList.toggle('on',a===curA)});
+  }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // 첫 화면 아래 요소만 나타나기 효과와 숫자 올라가기
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting) return; var t=e.target; io.unobserve(t);
+      if(t.classList.contains('rv')) t.classList.remove('pre');
+      if(t.dataset.count){var end=+t.dataset.count, small=t.querySelector('small').outerHTML, t0=performance.now();
+        (function step(now){var p=Math.min(1,(now-t0)/900), v=Math.round(end*(1-Math.pow(1-p,3))); t.innerHTML=v+small; if(p<1) requestAnimationFrame(step);})(t0);}
+    });},{threshold:.15});
+    [].forEach.call(document.querySelectorAll('.rv,[data-count]'),function(x){
+      if(x.getBoundingClientRect().top>innerHeight){ if(x.classList.contains('rv')) x.classList.add('pre'); io.observe(x);}
+    });
+  }
+})();
+</script>
+
+</body></html>

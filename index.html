@@ -230,6 +230,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 .pjoin{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 24px;font-size:15px;color:var(--soft)}
 .pjoin a{color:var(--blue);font-weight:600;text-decoration:none}
 .pjoin a:hover{text-decoration:underline}
+.pm{width:min(560px,calc(100% - 32px));max-height:min(86vh,720px);padding:0;border:0;border-radius:var(--r-md);background:#fff;color:var(--ink);box-shadow:0 40px 80px -30px #0a1a4066;overflow:hidden}
+.pm::backdrop{background:#07080ab3;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.pm-in{position:relative;max-height:inherit;overflow-y:auto;overscroll-behavior:contain;padding:32px 30px 28px}
+.pm-x{position:sticky;top:0;float:right;margin:-12px -10px 0 12px;width:40px;height:40px;border:0;border-radius:999px;background:var(--alt);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.pm-x svg{width:18px;height:18px}
+.pm-x:hover{background:var(--line)}
+.pm-x:focus-visible{outline:3px solid var(--blue-hi);outline-offset:2px}
+.pm h2{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:0}
+.pm .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pm .tg span{font-size:13px;font-weight:600;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:3px 10px}
+.pm-b p{color:#3a404b;margin:14px 0 0}
+.pm-f{margin:24px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+.pm-f a{color:var(--blue);font-weight:600;text-decoration:none}
+html.pm-lock{overflow:hidden}
+@media(max-width:720px){.pm-in{padding:26px 22px 22px}.pm h2{font-size:21px}}
 /* faq */
 .faq{background:var(--alt)}
 .qa{margin-top:48px;max-width:860px;display:grid;gap:12px}
@@ -438,14 +453,53 @@ footer .fl a:hover{color:#fff}
     <p class="lead">분야가 맞는 일이 들어오면 건별로 같이 합니다.</p>
   </div>
   <div class="pgrid">
-    <a class="rv" href="/partners/#hwang-inwoo"><h3>황인우</h3><div class="tg"><span>게임 사업</span><span>퍼블리싱</span><span>데이터·운영</span></div><p>크래프톤 계열 게임사 넵튠에서 미드코어 게임 사업팀을 이끌고 있습니다.</p><span class="more">자세히 보기 →</span></a>
-    <a class="rv" href="/partners/#hong-junho"><h3>홍준호</h3><div class="tg"><span>평가·보상</span><span>조직문화</span><span>인사 데이터</span></div><p>평가·보상 제도와 임금체계 개편, 조직문화 진단, 인사 데이터 분석을 해 왔습니다.</p><span class="more">자세히 보기 →</span></a>
-    <a class="rv" href="/partners/#kim-seungho"><h3>김승호</h3><div class="tg"><span>반도체 설계</span><span>관리회계</span></div><p>반도체 설계 엔지니어입니다. 관리회계 업무도 함께 해 왔습니다.</p><span class="more">자세히 보기 →</span></a>
-    <a class="rv" href="/partners/#kim-jonggu"><h3>김종구</h3><div class="tg"><span>사회복지</span><span>심리상담</span><span>조직관리</span></div><p>청암대학교 사회복지학과 특임교수입니다. 사회복지와 심리상담이 전문 분야입니다.</p><span class="more">자세히 보기 →</span></a>
-    <a class="rv" href="/partners/#shin-yongju"><h3>신용주</h3><div class="tg"><span>제조업</span><span>관리</span><span>영업</span></div><p>제조업 분야에서 관리와 영업 일을 합니다.</p><span class="more">자세히 보기 →</span></a>
+    <a class="rv" href="/partners/#hwang-inwoo" data-p="hwang-inwoo" aria-haspopup="dialog"><h3>황인우</h3><div class="tg"><span>게임 사업</span><span>퍼블리싱</span><span>데이터·운영</span></div><p>크래프톤 계열 게임사 넵튠에서 미드코어 게임 사업팀을 이끌고 있습니다.</p><span class="more">자세히 보기 →</span></a>
+    <a class="rv" href="/partners/#hong-junho" data-p="hong-junho" aria-haspopup="dialog"><h3>홍준호</h3><div class="tg"><span>평가·보상</span><span>조직문화</span><span>인사 데이터</span></div><p>평가·보상 제도와 임금체계 개편, 조직문화 진단, 인사 데이터 분석을 해 왔습니다.</p><span class="more">자세히 보기 →</span></a>
+    <a class="rv" href="/partners/#kim-seungho" data-p="kim-seungho" aria-haspopup="dialog"><h3>김승호</h3><div class="tg"><span>반도체 설계</span><span>관리회계</span></div><p>반도체 설계 엔지니어입니다. 관리회계 업무도 함께 해 왔습니다.</p><span class="more">자세히 보기 →</span></a>
+    <a class="rv" href="/partners/#kim-jonggu" data-p="kim-jonggu" aria-haspopup="dialog"><h3>김종구</h3><div class="tg"><span>사회복지</span><span>심리상담</span><span>조직관리</span></div><p>청암대학교 사회복지학과 특임교수입니다. 사회복지와 심리상담이 전문 분야입니다.</p><span class="more">자세히 보기 →</span></a>
+    <a class="rv" href="/partners/#shin-yongju" data-p="shin-yongju" aria-haspopup="dialog"><h3>신용주</h3><div class="tg"><span>제조업</span><span>관리</span><span>영업</span></div><p>제조업 분야에서 관리와 영업 일을 합니다.</p><span class="more">자세히 보기 →</span></a>
   </div>
-  <p class="pjoin rv"><a href="/partners/">파트너 소개 자세히 보기 →</a><span>같이 하고 싶은 분은 <a href="/partner/">파트너 신청</a>을 남겨 주세요.</span></p>
+  <p class="pjoin rv"><span>같이 하고 싶은 분은 <a href="/partner/">파트너 신청</a>을 남겨 주세요.</span></p>
 </div></section>
+<dialog class="pm" id="pmodal" aria-modal="true">
+  <div class="pm-in">
+    <button type="button" class="pm-x" aria-label="닫기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="pm-b" data-id="hwang-inwoo" hidden><h2 id="pm-t-hwang-inwoo">황인우</h2><div class="tg"><span>게임 사업</span><span>퍼블리싱</span><span>데이터·운영</span></div><p>크래프톤 계열 게임사 넵튠에서 미드코어 게임 사업팀을 이끌고 있습니다. 모바일 게임 소싱부터 글로벌 퍼블리싱까지 사업 전 과정을 맡습니다.</p><p>해외 개발사와 퍼블리싱 계약을 맺고, 웹툰·애니메이션 IP 콜라보를 협상했습니다. LTV로 수익성을 검증하고 UA(이용자 확보) 전략을 세웠습니다.</p><p>BI 인프라, ISMS·GDPR 같은 글로벌 컴플라이언스, AI 기반 현지화 체계도 만들어 사업이 커질 수 있는 운영 기반을 다지고 있습니다.</p></div>
+    <div class="pm-b" data-id="hong-junho" hidden><h2 id="pm-t-hong-junho">홍준호</h2><div class="tg"><span>평가·보상</span><span>조직문화</span><span>인사 데이터</span></div><p>평가·보상 제도를 기획합니다. 인센티브·PS 개편, 정기 포상제도 개편, pay-band 구축과 직무급 같은 임금체계 개편을 맡았습니다.</p><p>중장기 조직문화 개선과 조직문화 진단 분석을 했고, 직무·직책별 교육 커리큘럼을 세웠습니다.</p><p>인사부문 사업계획을 세우고, 평가와 진단 결과를 HR Analytics로 분석합니다.</p></div>
+    <div class="pm-b" data-id="kim-seungho" hidden><h2 id="pm-t-kim-seungho">김승호</h2><div class="tg"><span>반도체 설계</span><span>관리회계</span></div><p>반도체를 설계합니다. SoC, CPU 아키텍처, 이동통신 모뎀 IP 설계를 해 왔습니다.</p><p>설계와 함께 자원 운영, 결산 같은 관리회계 업무도 맡았습니다.</p></div>
+    <div class="pm-b" data-id="kim-jonggu" hidden><h2 id="pm-t-kim-jonggu">김종구</h2><div class="tg"><span>사회복지</span><span>심리상담</span><span>조직관리</span></div><p>청암대학교 사회복지학과 특임교수로 재직하고 있습니다.</p><p>사회복지와 심리상담이 전문 분야입니다. 조직관리와 상담 쪽 일을 함께합니다.</p></div>
+    <div class="pm-b" data-id="shin-yongju" hidden><h2 id="pm-t-shin-yongju">신용주</h2><div class="tg"><span>제조업</span><span>관리</span><span>영업</span></div><p>제조업 분야에서 관리와 영업 일을 합니다.</p></div>
+    <p class="pm-f">같이 하고 싶은 분은 <a href="/partner/">파트너 신청</a>을 남겨 주세요.</p>
+  </div>
+</dialog>
+<script>
+(()=>{
+  const d=document.getElementById('pmodal');if(!d||!d.showModal)return;
+  const root=document.documentElement;let last=null,pushed=false;
+  const show=(id,push)=>{
+    const b=d.querySelector('.pm-b[data-id="'+id+'"]');if(!b)return false;
+    d.querySelectorAll('.pm-b').forEach(x=>x.hidden=x!==b);
+    d.setAttribute('aria-labelledby','pm-t-'+id);
+    if(!d.open){d.showModal();root.classList.add('pm-lock')}
+    d.querySelector('.pm-in').scrollTop=0;d.querySelector('.pm-x').focus();
+    if(push){history.pushState({pm:id},'','#partner-'+id);pushed=true}
+    return true;
+  };
+  const shut=()=>{if(d.open)d.close();root.classList.remove('pm-lock');if(last){last.focus({preventScroll:true});last=null}};
+  const ask=()=>{if(pushed&&history.state&&history.state.pm){pushed=false;history.back()}else{shut();if(/^#partner-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+'#partners')}};
+  document.querySelectorAll('[data-p]').forEach(a=>a.addEventListener('click',ev=>{
+    if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.button!==0)return;
+    ev.preventDefault();last=a;show(a.dataset.p,true);
+  }));
+  d.querySelector('.pm-x').addEventListener('click',ask);
+  d.addEventListener('cancel',ev=>{ev.preventDefault();ask()});
+  d.addEventListener('click',ev=>{if(ev.target===d)ask()});
+  addEventListener('popstate',()=>{const m=/^#partner-(.+)$/.exec(location.hash);if(m&&show(m[1],false))return;pushed=false;shut()});
+  const m=/^#partner-(.+)$/.exec(location.hash);
+  if(m){const a=document.querySelector('[data-p="'+m[1]+'"]');if(a){last=a;document.getElementById('partners').scrollIntoView();show(m[1],false)}}
+})();
+</script>
+
 
 <section class="sec insights" id="insights"><div class="wrap">
   <div class="rv">

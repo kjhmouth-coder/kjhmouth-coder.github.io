@@ -19,7 +19,16 @@
 body{margin:0;background:#fff;color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:17px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 .wrap{max-width:980px;margin:0 auto;padding-inline:max(5vw,20px)}
 header{background:var(--night);background-image:radial-gradient(60% 80% at 90% 0%,rgba(0,82,255,.28),transparent 70%);color:#f3f5f8}
-header .bar{padding-block:22px}
+.nav{background:var(--night);border-bottom:1px solid #1f232b}
+.nav .wrap{display:flex;align-items:center;gap:32px;height:72px;max-width:1200px}
+.nav .logo svg{flex:none}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{color:var(--night-soft);text-decoration:none;font-size:15px;font-weight:500}
+.nav ul a:hover,.nav ul a[aria-current]{color:#fff}
+.nav .np{display:none;color:#f3f5f8;text-decoration:none;font-size:15px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;background:var(--blue);color:#fff}
+@media(max-width:1080px){.nav ul{gap:18px}.nav ul a{font-size:14px}}
+@media(max-width:720px){.nav ul{display:none}.nav .np{display:inline;margin-left:auto}.nav .wrap{gap:16px}}
 .logo{display:inline-flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.02em}
 .logo svg{width:34px;height:34px}
 header .hero{padding-block:40px 64px}
@@ -43,8 +52,21 @@ a:focus-visible{outline:3px solid var(--blue-hi);outline-offset:3px;border-radiu
 </style>
 </head>
 <body>
+<nav class="nav" aria-label="주 메뉴"><div class="wrap">
+  <a class="logo" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0052ff"/><path d="M20 16h11c10 0 16 6 16 16s-6 16-16 16H20z" fill="none" stroke="#fff" stroke-width="6"/></svg>다찬 경영컨설팅</a>
+  <ul>
+    <li><a href="/#services">자문 분야</a></li>
+    <li><a href="/#modes">자문 방식</a></li>
+    <li><a href="/#profile">소개</a></li>
+    <li><a href="/#career">경력</a></li>
+    <li><a href="/#partners" aria-current="page">파트너</a></li>
+    <li><a href="/portfolio/">포트폴리오</a></li>
+    <li><a href="/#insights">인사이트</a></li>
+  </ul>
+  <a class="np" href="/#partners">파트너</a>
+  <a class="btn" href="/#contact">문의</a>
+</div></nav>
 <header>
-  <div class="wrap bar"><a class="logo" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0052ff"/><path d="M20 16h11c10 0 16 6 16 16s-6 16-16 16H20z" fill="none" stroke="#fff" stroke-width="6"/></svg>다찬 경영컨설팅</a></div>
   <div class="wrap hero">
     <div class="eyebrow">PARTNERS</div>
     <h1>함께하는 파트너</h1>
